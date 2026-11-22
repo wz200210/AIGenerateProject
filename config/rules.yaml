@@ -1365,6 +1365,187 @@ llm_services:
           - "from zse"
           - "import zse_engine"
 
+  - name: "Project Maya"
+    id: "project-maya"
+    type: "llm_framework"
+    severity: "medium"
+    description: "Project Maya多模型MoE推理引擎(在单张GPU上运行GLM-5.3 744B/DeepSeek-V4.1-Flash 748B/MiniMax-M3.1-Flash 428B/Hy4-Flash 220B,8GB显存起,NVIDIA+AMD+Windows,专家分层:热专家在GPU/温专家在RAM/冷专家在NVMe SSD,OpenAI+Anthropic兼容API+浏览器聊天+模型管理面板,并发8请求,maya.sh管理脚本,mw00/project-maya,3.2k⭐)"
+
+    process_patterns:
+      - "\\bmaya\\b"
+      - "maya[-_](serve|server|engine|infer)"
+      - "project[-_]maya"
+
+    default_ports:
+      - 8080
+
+    http_endpoints:
+      - path: "/v1/chat/completions"
+        method: "POST"
+      - path: "/v1/models"
+        method: "GET"
+
+    env_indicators:
+      - "MAYA_"
+      - "PROJECT_MAYA_"
+
+  - name: "InferSSD"
+    id: "inferssd"
+    type: "llm_framework"
+    severity: "medium"
+    description: "InferSSD SSD流式MoE推理引擎(从SSD流式加载专家突破RAM/VRAM限制运行超大规模MoE模型,基于llama.cpp构建,支持DeepSeek-V4.1-Flash-1017 763B/Muse-Spark-Open 816B/Qwen3.8 Flash Next等,GGUF格式,Metal/CUDA/Vulkan/ROCm,浏览器聊天+OpenAI兼容API,wici-ai/inferssd,1.3k⭐)"
+
+    process_patterns:
+      - "inferssd"
+      - "infer[-_]ssd"
+      - "ssd[-_]infer"
+
+    http_endpoints:
+      - path: "/v1/chat/completions"
+        method: "POST"
+      - path: "/v1/models"
+        method: "GET"
+
+    env_indicators:
+      - "INFERSSD_"
+      - "INFERS_SSD_"
+
+  - name: "Xolotl"
+    id: "xolotl"
+    type: "llm_framework"
+    severity: "medium"
+    description: "Xolotl单机游戏PC运行DeepSeek-V4.1-Flash全量552B参数(RTX 4090+110GB RAM达33 tok/s Agent任务/41 fast,512K上下文,基于Strata引擎扩展7万+行代码,自研DeepSeek-V4.1/GLM-5.3-Flash/Qwen3.8-27B/LFM3-Omni引擎,OpenAI+Anthropic兼容服务器,LoRA训练支持,Indras-Mirror/Xolotl,558⭐)"
+
+    process_patterns:
+      - "\\bxolotl\\b"
+      - "xolotl[-_](serve|server|engine|infer|inkling)"
+      - "build-xolotl"
+
+    default_ports:
+      - 8080
+
+    http_endpoints:
+      - path: "/v1/chat/completions"
+        method: "POST"
+      - path: "/v1/models"
+        method: "GET"
+
+    env_indicators:
+      - "XOLOTL_"
+      - "XOLOTL_SHADOW"
+
+  - name: "Flide"
+    id: "flide"
+    type: "llm_framework"
+    severity: "medium"
+    description: "Flide决策模型极速推理引擎(Jev-style decision model专用,精确状态分叉比vLLM/SGLang快9.5x,每次回答都是模型对问题的独立答案,支持Qwen3.5/Gemma4/50+决策模型,PyTorch+Triton,pip install flide,Docker omnijev/flide,/v1/systemone API,OmniJev/Flide,551⭐,arXiv论文)"
+
+    process_patterns:
+      - "\\bflide\\b"
+      - "flide[-_](serve|server|engine)"
+
+    docker_images:
+      - "omnijev/flide"
+
+    http_endpoints:
+      - path: "/v1/systemone"
+        method: "POST"
+      - path: "/v1/models"
+        method: "GET"
+
+    env_indicators:
+      - "FLIDE_"
+
+    semantic_analyzers:
+      - type: "python_import"
+        patterns:
+          - "import flide"
+          - "from flide"
+
+  - name: "StartLux-Prism"
+    id: "startlux-prism"
+    type: "llm_framework"
+    severity: "low"
+    description: "StartLux-Prism NVIDIA GPU决策模型精确推理引擎(StartLux-Decision模型专用GGUF格式int8/4-bit张量核心推理,/v1/systemone API,比vLLM FP8延迟低5.3x,CUDA Graphs,StartLuxLabs/StartLux-Prism,560⭐)"
+
+    process_patterns:
+      - "startlux[-_]prism"
+      - "startlux[-_]infer"
+      - "prism[-_]serve"
+
+    http_endpoints:
+      - path: "/v1/systemone"
+        method: "POST"
+
+    env_indicators:
+      - "STARTLUX_"
+      - "PRISM_"
+
+  - name: "llamAmpere"
+    id: "llamampere"
+    type: "llm_framework"
+    severity: "low"
+    description: "llamAmpere llama.cpp Ampere架构深度优化fork(RTX 3090/3090Ti性能显著提升,100K token生成达110+ tok/s,Qwen3.8,支持KV缓存量化+投机解码+MTP,C++/CUDA,JakeATX/llamAmpere,411⭐)"
+
+    process_patterns:
+      - "llamampere"
+      - "llama[-_]ampere"
+      - "llamampere[-_]server"
+
+    http_endpoints:
+      - path: "/v1/chat/completions"
+        method: "POST"
+      - path: "/completion"
+        method: "POST"
+
+    env_indicators:
+      - "LLAMAMPERE_"
+
+  - name: "ghost-infer"
+    id: "ghost-infer"
+    type: "llm_framework"
+    severity: "low"
+    description: "ghost-infer Rust单二进制本地LLM推理(一个Rust二进制文件+GGUF模型+OpenAI兼容服务器+幽灵聊天页面,GPU加速,CUDA,Windows/Linux,affifuddin-hazam/ghost-infer,260⭐)"
+
+    process_patterns:
+      - "ghost[-_]infer"
+      - "ghostinfer"
+
+    http_endpoints:
+      - path: "/v1/chat/completions"
+        method: "POST"
+      - path: "/v1/models"
+        method: "GET"
+
+    env_indicators:
+      - "GHOST_INFER_"
+      - "GHOSTINFER_"
+
+  - name: "Kyojin"
+    id: "kyojin"
+    type: "llm_framework"
+    severity: "low"
+    description: "Kyojin百GB级开源大模型单机推理引擎(GLM-5.3/Qwen3.8/DeepSeek V4.1,AMD Strix Halo/NVIDIA RTX/Apple Mac全平台,基于ExLlamaV3构建,OpenAI API兼容,Python,MIT,Yamz-Labs/kyojin,245⭐)"
+
+    process_patterns:
+      - "\\bkyojin\\b"
+      - "kyojin[-_](serve|server|engine)"
+
+    http_endpoints:
+      - path: "/v1/chat/completions"
+        method: "POST"
+      - path: "/v1/models"
+        method: "GET"
+
+    env_indicators:
+      - "KYOJIN_"
+
+    semantic_analyzers:
+      - type: "python_import"
+        patterns:
+          - "import kyojin"
+          - "from kyojin"
+
 # ==================== 向量数据库 ====================
 vector_databases:
   - name: "Milvus"
@@ -6795,6 +6976,25 @@ agent_frameworks:
     env_indicators:
       - "FOREMERGE_"
 
+  - name: "Gambit"
+    id: "gambit"
+    type: "agent_framework"
+    severity: "medium"
+    description: "Gambit开源Agent Harness(Agent操作系统:工具调用/规划/上下文窗口管理,自包含Markdown或TypeScript定义Agent,类型安全接口(decks),Agent可调用Agent,自动评估(graders),测试Agent生成合成数据,CLI Runner+Codex/Claude Code集成,bolt-foundry/gambit,HN 91分)"
+
+    process_patterns:
+      - "\\bgambit\\b"
+      - "gambit[-_](serve|server|agent|deck)"
+
+    env_indicators:
+      - "GAMBIT_"
+
+    semantic_analyzers:
+      - type: "node_import"
+        patterns:
+          - "gambit"
+          - "@bolt-foundry/gambit"
+
 # ==================== 部署/推理 ====================
 deployment_tools:
   - name: "Triton Inference Server"
@@ -9194,6 +9394,67 @@ deployment_tools:
     env_indicators:
       - "LOOPFORGE_"
       - "LOOP_FORGE_"
+
+  - name: "BLA"
+    id: "bla"
+    type: "deployment"
+    severity: "medium"
+    description: "BLA(Blind LLM Agents)开源反AI逆向工程蓝队防御MCP服务器+CLI(保护JS/TS/Electron ASAR/WASM/Python/Native二进制/SQLite/GGUF/Safetensors/Android DEX,防AI逆向Agent,31个防御工具+26种格式,审计→保护→验证闭环,300-2800x token放大消耗,npm bla-agents,qybaihe/bla,6.4k⭐,GitHub Trending #5)"
+
+    process_patterns:
+      - "\\bbla\\b"
+      - "bla[-_](serve|server|harden|agents)"
+      - "bla[-_]agents"
+
+    env_indicators:
+      - "BLA_"
+
+    semantic_analyzers:
+      - type: "node_import"
+        patterns:
+          - "bla-agents"
+          - "bla_agents"
+
+  - name: "Pinky"
+    id: "pinky"
+    type: "deployment"
+    severity: "medium"
+    description: "Pinky让AI使用你的iPhone/Android手机(Go,人在回路中:任何MCP Agent从macOS/Windows/Linux控制手机,或Pinky自身在手机上运行,支持Claude Code等,DIYgod/pinky,2.7k⭐)"
+
+    process_patterns:
+      - "\\bpinky\\b"
+      - "pinky[-_](serve|server|agent|mcp)"
+
+    env_indicators:
+      - "PINKY_"
+
+  - name: "Reason Network"
+    id: "reason-network"
+    type: "deployment"
+    severity: "low"
+    description: "Reason Network团队编码Agent P2P通信网络(Rust,Agent间直接对话协作,iroh P2P,MCP Server,连接Claude Code/Codex/Cursor/Grok等,reason-machines/reason-network,1.8k⭐)"
+
+    process_patterns:
+      - "reason[-_]network"
+      - "reason[-_]net"
+      - "reasonnetwork"
+
+    env_indicators:
+      - "REASON_NETWORK_"
+      - "REASON_"
+
+  - name: "Kanzo"
+    id: "kanzo"
+    type: "deployment"
+    severity: "low"
+    description: "Kanzo自托管人和Agent共享看板(Rust单二进制4.7MB,RAM 5MB,Agent每次回复10-60 token,3ms启动,SQLite,本地优先,MCP Server,Claude Code/Codex连接,树莓派可跑,emanuele-em/kanzo,1.3k⭐,AGPL-3.0)"
+
+    process_patterns:
+      - "\\bkanzo\\b"
+      - "kanzo[-_](serve|server|mcp)"
+
+    env_indicators:
+      - "KANZO_"
 
 # ==================== AI 网关/代理 ====================
 ai_gateways:
