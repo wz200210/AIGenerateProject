@@ -6995,6 +6995,143 @@ agent_frameworks:
           - "gambit"
           - "@bolt-foundry/gambit"
 
+# ==================== 2026-11-23 批次: GitHub Trending+HN侦察 ====================
+  - name: "Onlook"
+    id: "onlook"
+    type: "agent_framework"
+    severity: "low"
+    description: "Onlook开源AI优先设计工具(Electron桌面应用,画布直接操作真实代码库,多worktree并行设计,每次变更落地为PR,内置编码Agent对话,onlook-dev/onlook,25k+支持者,两次GitHub全球Trending第一,HN 11月高分Show HN)"
+
+    process_patterns:
+      - "[Oo]nlook"
+      - "onlook[-_]app"
+      - "onlook.*(electron|desktop)"
+
+    default_ports:
+      - 3000
+
+    env_indicators:
+      - "ONLOOK_"
+
+    semantic_analyzers:
+      - type: "node_import"
+        patterns:
+          - "@onlook/desktop"
+          - "@onlook/cli"
+
+  - name: "Mastra Factory"
+    id: "mastra-factory"
+    type: "agent_framework"
+    severity: "low"
+    description: "Mastra Factory开源软件工厂(基于Mastra durable agents的可配置Agent看板,Slack @-tag驱动,会话式记忆+来源引用wiki,PR评论信号订阅,云端沙箱编码harness,npm create factory自托管,mastra-ai/template-factory,HN 158分)"
+
+    process_patterns:
+      - "mastra[-_]factory"
+      - "template[-_]factory"
+      - "factory.*(mastra|kanban|agent)"
+
+    default_ports:
+      - 3000
+      - 4111
+
+    docker_images:
+      - "mastra/factory"
+      - "mastra-ai/template-factory"
+
+    env_indicators:
+      - "FACTORY_"
+      - "MASTRA_FACTORY_"
+
+    semantic_analyzers:
+      - type: "node_import"
+        patterns:
+          - "create-factory"
+          - "@factory/mastra"
+
+  - name: "AG-UI"
+    id: "ag-ui"
+    type: "agent_framework"
+    severity: "low"
+    description: "AG-UI Agent-User Interaction Protocol(CopilotKit发起的Agent-前端交互开放协议,RunAgentInput输入+类型化AG-UI事件流输出:生命周期/文本/工具调用/状态/推理/子Agent,LangChain/CrewAI/Mastra/Google ADK/Pydantic AI多框架集成,SSE/WebSocket/HTTP二进制传输,npm @ag-ui/client+@ag-ui/core,Python ag-ui,ag-ui-protocol/ag-ui,GH Trending周榜)"
+
+    process_patterns:
+      - "ag[-_]ui"
+      - "ag_ui.*(server|agent|client)"
+      - "python.*ag[-_]ui"
+
+    default_ports:
+      - 8000
+
+    env_indicators:
+      - "AG_UI_"
+
+    semantic_analyzers:
+      - type: "node_import"
+        patterns:
+          - "@ag-ui/core"
+          - "@ag-ui/client"
+      - type: "python_import"
+        patterns:
+          - "import ag_ui"
+          - "from ag_ui"
+
+  - name: "Chrome DevTools MCP"
+    id: "chrome-devtools-mcp"
+    type: "agent_framework"
+    severity: "low"
+    description: "Chrome DevTools MCP(Chrome团队官方MCP Server+CLI,编码Agent直接操控Chrome:页面检查/性能追踪/网络分析/Console日志,支持Chrome与Chrome for Testing,npx chrome-devtools-mcp@latest接入Claude/Cursor/Copilot/Antigravity,ChromeDevTools/chrome-devtools-mcp,GH Trending周榜)"
+
+    process_patterns:
+      - "chrome[-_]devtools[-_]mcp"
+      - "chromedevtools[-_]mcp"
+
+    env_indicators:
+      - "CHROME_DEVTOOLS_MCP_"
+
+    semantic_analyzers:
+      - type: "node_import"
+        patterns:
+          - "chrome-devtools-mcp"
+
+  - name: "Modern Web Guidance"
+    id: "modern-web-guidance"
+    type: "agent_framework"
+    severity: "low"
+    description: "Modern Web Guidance Chrome官方编码Agent知识库(200+手写Web最佳实践指南,Agent Skill+Agentic RAG CLI双形态,~7MB纯JS包CPU搜索~10ms,legacy-scan检测老旧JS模式,1700+Playwright/AST断言评估:Agent通过率55%→92%,npx modern-web-guidance@latest install,Chrome/Firefox/MDN/Edge协作,GoogleChrome/modern-web-guidance-src,HN高分)"
+
+    process_patterns:
+      - "modern[-_]web[-_]guidance"
+      - "modernwebguidance"
+
+    env_indicators:
+      - "MODERN_WEB_GUIDANCE_"
+      - "DISABLE_TELEMETRY"
+
+    semantic_analyzers:
+      - type: "node_import"
+        patterns:
+          - "modern-web-guidance"
+
+  - name: "Stitch Skills"
+    id: "stitch-skills"
+    type: "agent_framework"
+    severity: "low"
+    description: "Stitch Skills Google Labs官方Agent Skills库(遵循Agent Skills开放标准,配套Stitch MCP Server,兼容Antigravity/Gemini CLI/Claude Code/Cursor等编码Agent,google-labs-code/stitch-skills,GH Trending周榜)"
+
+    process_patterns:
+      - "stitch[-_]skills"
+      - "stitch[-_]mcp"
+      - "stitch.*(skill|mcp)"
+
+    env_indicators:
+      - "STITCH_"
+
+    semantic_analyzers:
+      - type: "node_import"
+        patterns:
+          - "stitch-skills"
+          - "@google-labs-code/stitch-skills"
+
 # ==================== 部署/推理 ====================
 deployment_tools:
   - name: "Triton Inference Server"
