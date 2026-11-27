@@ -1546,6 +1546,56 @@ llm_services:
           - "import kyojin"
           - "from kyojin"
 
+  # ==================== 2026-11-27 批次: GitHub Search+Trending侦察 ====================
+  - name: "openset-llm"
+    id: "openset-llm"
+    type: "llm_framework"
+    severity: "medium"
+    description: "openset-llm 纯CPU本地LLM推理引擎(无需GPU/8GB RAM运行27B模型,AVX-512/AVX2内核,OpenAI兼容API,基于PrismML llama.cpp fork,ternary量化,opensetlabs/openset-llm,1.9k⭐)"
+
+    process_patterns:
+      - "openset[-_]llm"
+      - "openset.*serve"
+      - "\\.openset-llm/bin/"
+
+    default_ports:
+      - 8080
+
+    http_endpoints:
+      - path: "/v1/chat/completions"
+        method: "POST"
+      - path: "/health"
+        method: "GET"
+      - path: "/v1/models"
+        method: "GET"
+
+    env_indicators:
+      - "OPENSET_LLM_HOME"
+      - "OPENSET_LLM_"
+
+  - name: "RustingStrata"
+    id: "rustingstrata"
+    type: "llm_framework"
+    severity: "medium"
+    description: "RustingStrata 纯Rust GGUF推理引擎(NVRTC运行时编译CUDA内核/Vulkan,无C++构建步骤,超VRAM MoE模型GPU+CPU混合执行,Qwen3/DeepSeek-V4.1/GLM-5.3/Gemma4,多用户并行解码,rustingstrata serve默认端口8080,RustingStudio/RustingStrata,507⭐)"
+
+    process_patterns:
+      - "rustingstrata"
+      - "rusting[-_]strata"
+      - "RustingStrata.*serve"
+
+    default_ports:
+      - 8080
+
+    http_endpoints:
+      - path: "/v1/models"
+        method: "GET"
+      - path: "/v1/chat/completions"
+        method: "POST"
+
+    env_indicators:
+      - "RUSTINGSTRATA_"
+
 # ==================== 向量数据库 ====================
 vector_databases:
   - name: "Milvus"
@@ -7132,6 +7182,103 @@ agent_frameworks:
           - "stitch-skills"
           - "@google-labs-code/stitch-skills"
 
+  # ==================== 2026-11-27 批次: GitHub Search+Trending侦察 ====================
+  - name: "Nod"
+    id: "nod-agent"
+    type: "agent_framework"
+    severity: "medium"
+    description: "Nod n8n开源个人Agent(拥有自己的虚拟电脑和浏览器,自动处理发票/日程/退订等真实网站任务,执行前需人工确认,本地模型+BYOK,Electron/TypeScript,n8n-io/nod,4.1k⭐)"
+
+    process_patterns:
+      - "\\bnod\\b.*agent"
+      - "n8n.*nod"
+      - "nod[-_]electron"
+      - "Nod.*Helper"
+
+    env_indicators:
+      - "NOD_"
+      - "N8N_NOD_"
+
+  - name: "AnyModelBot"
+    id: "anymodelbot"
+    type: "agent_framework"
+    severity: "low"
+    description: "AnyModelBot 开源本地优先多模型AI Bot(Grok Bot/OpenAI dots/Claude Duet替代品,支持GPT/Claude/Gemini/Grok/DeepSeek/Kimi/GLM等70+模型,飞书/微信/App三端,后台运行+执行命令+操控电脑,modelflare-ai/AnyModelBot,5k⭐)"
+
+    process_patterns:
+      - "anymodelbot"
+      - "any[-_]model[-_]bot"
+      - "modelflare"
+
+    env_indicators:
+      - "ANYMODELBOT_"
+      - "MODELFLARE_"
+
+  - name: "agy-fast"
+    id: "agy-fast"
+    type: "agent_framework"
+    severity: "low"
+    description: "agy-fast Google Antigravity MCP加速插件(零依赖本地MCP,批量搜索+多语言符号大纲+原子多文件编辑+构建测试合并调用,LLM轮次-34%/token配额-31%,npm agy-fast,Node>=20,INK-Q/agy-fast,1.8k⭐)"
+
+    process_patterns:
+      - "agy[-_]fast"
+      - "agy.*plugin"
+
+    env_indicators:
+      - "AGY_FAST_"
+
+    semantic_analyzers:
+      - type: "node_import"
+        patterns:
+          - "agy-fast"
+
+  - name: "agent-purge"
+    id: "agent-purge"
+    type: "agent_framework"
+    severity: "low"
+    description: "agent-purge 多编码Agent人格管理(跨codex/claude/opencode/grok/omp/hermes/pi/zcode注入或替换系统提示,本地Web控制台,JavaScript,ZiChuanLan/agent-purge,2.2k⭐)"
+
+    process_patterns:
+      - "agent[-_]purge"
+      - "agentpurge"
+
+    env_indicators:
+      - "AGENT_PURGE_"
+
+  - name: "ClickHouse Loom"
+    id: "loom"
+    type: "agent_framework"
+    severity: "low"
+    description: "ClickHouse Loom AI Agent共享长期记忆/文档搜索/代码索引(MCP Server+Claude Code/Codex插件+SDK,自托管ClickHouse,记忆关联文件和符号,ClickHouse/loom,244⭐)"
+
+    process_patterns:
+      - "\\bloom\\b.*(mcp|server|agent)"
+      - "loom[-_]mcp"
+
+    default_ports:
+      - 8000
+
+    http_endpoints:
+      - path: "/health"
+        method: "GET"
+
+    env_indicators:
+      - "LOOM_"
+      - "CLICKHOUSE_"
+
+  - name: "SAG-Wiki"
+    id: "sag-wiki"
+    type: "agent_framework"
+    severity: "low"
+    description: "SAG-Wiki 轻量级Agent知识库(人和Agent共用,极速索引+精准检索,Rust,Zleap-AI/SAG-Wiki,1.7k⭐)"
+
+    process_patterns:
+      - "sag[-_]wiki"
+      - "sagwiki"
+
+    env_indicators:
+      - "SAG_WIKI_"
+
 # ==================== 部署/推理 ====================
 deployment_tools:
   - name: "Triton Inference Server"
@@ -9592,6 +9739,25 @@ deployment_tools:
 
     env_indicators:
       - "KANZO_"
+
+  # ==================== 2026-11-27 批次: GitHub Search+Trending侦察 ====================
+  - name: "fast-anything"
+    id: "fast-anything"
+    type: "deployment"
+    severity: "low"
+    description: "fast-anything AI驱动的热点函数Rust移植工具(分析Python/Node/Ruby应用,只重写5%慢的函数,编码Agent执行移植+行为等价验证,napi-rs/pyo3/FFI,MCP Server+Claude Code插件,EL4CTEO/fast-anything,4.4k⭐)"
+
+    process_patterns:
+      - "fast[-_]anything"
+      - "fastanything"
+
+    env_indicators:
+      - "FAST_ANYTHING_"
+
+    semantic_analyzers:
+      - type: "node_import"
+        patterns:
+          - "fast-anything"
 
 # ==================== AI 网关/代理 ====================
 ai_gateways:
