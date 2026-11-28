@@ -9759,6 +9759,61 @@ deployment_tools:
         patterns:
           - "fast-anything"
 
+  - name: "whichllm"
+    id: "whichllm"
+    type: "deployment"
+    severity: "low"
+    description: "whichllm 本地LLM硬件匹配器(一条命令找到在你硬件上实际跑得最好的本地LLM,真实时效感知基准排序而非参数计数,llama.cpp集成,brew/pip安装,Andyyyy64/whichllm,6.9k⭐,HN 283分)"
+
+    process_patterns:
+      - "\\bwhichllm\\b"
+      - "which[-_]llm"
+
+    version_probe:
+      methods:
+        - type: "exec"
+          command: "--version"
+          parser: "v?([\\d.]+)"
+
+  - name: "OpenTPU"
+    id: "openTPU"
+    type: "deployment"
+    severity: "low"
+    description: "OpenTPU 开源AI加速器(RTL+ISA+模拟器+编译器+分析器一体化,FPGA Kintex-7 PCIe卡运行Qwen3/LFM2.5/Qwen3.5,Verilog,FeSens/openTPU,1k⭐,HN 348分)"
+
+    process_patterns:
+      - "open[-_]?tpu"
+      - "opentpu.*(sim|compile|profile)"
+
+    env_indicators:
+      - "OPENTPU_"
+
+  - name: "Palmier Pro"
+    id: "palmier-pro"
+    type: "deployment"
+    severity: "low"
+    description: "Palmier Pro 开源macOS AI视频编辑器(Swift原生,MCP Server集成,Seedance2/Claude,AI驱动视频编辑,palmier-io/palmier-pro,14.8k⭐,HN 191分)"
+
+    process_patterns:
+      - "palmier"
+      - "Palmier.*(Pro|Video|AI)"
+
+    env_indicators:
+      - "PALMIER_"
+
+  - name: "cactus-hybrid"
+    id: "cactus-hybrid"
+    type: "deployment"
+    severity: "low"
+    description: "cactus-hybrid 端侧混合AI推理(每个回答携带置信度分数,低于阈值自动云端交接,Gemma 4 on-device,本地+云混合推理,Cactus Compute,cactus-compute/cactus-hybrid,274⭐,HN 191分)"
+
+    process_patterns:
+      - "cactus[-_]hybrid"
+      - "cactus.*compute"
+
+    env_indicators:
+      - "CACTUS_"
+
 # ==================== AI 网关/代理 ====================
 ai_gateways:
   - name: "One API"
@@ -12160,6 +12215,63 @@ monitoring_tools:
 
     env_indicators:
       - "AIHOT_"
+
+# ==================== 2026-11-28 批次: HN+GitHub Trending侦察 ====================
+  - name: "open-knowledge"
+    id: "open-knowledge"
+    type: "agent_framework"
+    severity: "low"
+    description: "open-knowledge AI原生Markdown IDE+LLM知识库(AI优先Obsidian/Notion替代,Agent Skills集成,公司大脑/个人第二大脑,npm @inkeep/open-knowledge,inkeep/open-knowledge,4.9k⭐,HN 381分)"
+
+    process_patterns:
+      - "open[-_]knowledge"
+      - "@inkeep/open[-_]knowledge"
+      - "openknowledge"
+
+    env_indicators:
+      - "OPEN_KNOWLEDGE_"
+      - "INKEEP_"
+
+  - name: "statewright"
+    id: "statewright"
+    type: "agent_framework"
+    severity: "low"
+    description: "statewright AI Agent状态机护栏(可视化状态机让AI Agent行为可靠可预测,JS/TS库,状态转换约束+guardrails,statewright/statewright,512⭐,HN 126分)"
+
+    process_patterns:
+      - "statewright"
+      - "statewright.*(serve|agent|guard)"
+
+    env_indicators:
+      - "STATEWRIGHT_"
+
+  - name: "YourMemory"
+    id: "yourmemory"
+    type: "agent_framework"
+    severity: "low"
+    description: "YourMemory Agentic AI记忆系统(艾宾浩斯遗忘曲线衰减,LoCoMo上+16pp优于Mem0,MCP Server+Python SDK,记忆增删改查+相关性检索,sachitrafa/YourMemory,275⭐)"
+
+    process_patterns:
+      - "yourmemory"
+      - "your[-_]memory"
+      - "yourmemory.*(serve|mcp)"
+
+    env_indicators:
+      - "YOURMEMORY_"
+
+  - name: "i-have-adhd"
+    id: "i-have-adhd"
+    type: "agent_framework"
+    severity: "low"
+    description: "i-have-adhd 编码Agent ADHD友好输出技能(阻止Claude Code/Cursor等编码Agent把答案埋在冗长输出中,ADHD友好格式,Claude Code Plugin+Skill,Python,ayghri/i-have-adhd,62.8k⭐,HN 542分)"
+
+    process_patterns:
+      - "i[-_]have[-_]adhd"
+      - "adhd.*skill"
+      - "i-have-adhd.*(claude|agent)"
+
+    env_indicators:
+      - "ADHD_"
 
 # ==================== 2026-11-09 批次: HN 高分侦察 ====================
   - name: "Torrix"
