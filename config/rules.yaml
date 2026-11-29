@@ -7279,6 +7279,89 @@ agent_frameworks:
     env_indicators:
       - "SAG_WIKI_"
 
+  # ==================== 2026-11-29 批次: HN+GitHub Trending侦察 ====================
+  - name: "OpenWorker"
+    id: "openworker"
+    type: "agent_framework"
+    severity: "low"
+    description: "OpenWorker 吴恩达团队开源Agent Harness(Desktop App日常办公AI同事+Harness SDK构建agentic应用,Rust引擎+TypeScript SDK,自带审批/权限/沙箱控制,Ollama本地模型+BYOK,andrewyng/openworker,GitHub Python周榜)"
+
+    process_patterns:
+      - "\\bopenworker\\b"
+      - "openworker.*(harness|desktop|app)"
+      - "@openworkerai/"
+
+    env_indicators:
+      - "OPENWORKER_"
+
+    semantic_analyzers:
+      - type: "node_import"
+        patterns:
+          - "@openworkerai/harness-sdk"
+
+  - name: "Moltis"
+    id: "moltis"
+    type: "agent_framework"
+    severity: "medium"
+    description: "Moltis 安全持久化个人Agent服务器(Rust单二进制,跨会话记忆+多通道触达,沙箱默认,OpenClaw一键导入,OAuth provider零配置,curl install.sh安装,自托管,moltis.org,HN 131分)"
+
+    process_patterns:
+      - "\\bmoltis\\b"
+      - "moltis.*(serve|agent|server)"
+
+    default_ports:
+      - 13131
+
+    env_indicators:
+      - "MOLTIS_"
+
+  - name: "libretto"
+    id: "libretto-browser"
+    type: "agent_framework"
+    severity: "low"
+    description: "libretto 编码Agent浏览器自动化工具包(实时浏览器检查+网络流量捕获+用户操作录制回放为自动化脚本,Playwright基础,token高效CLI,.libretto/工作区,npm libretto,npx libretto setup,cashew-labs/libretto,GitHub Python周榜,HN 134分)"
+
+    process_patterns:
+      - "npx.*libretto"
+      - "libretto[-.](setup|status|run|record)"
+      - "libretto.*(playwright|browser|agent)"
+
+    env_indicators:
+      - "LIBRETTO_"
+
+    semantic_analyzers:
+      - type: "node_import"
+        patterns:
+          - "libretto"
+
+  - name: "MROffice"
+    id: "mroffice"
+    type: "agent_framework"
+    severity: "low"
+    description: "MR Office 开源AI办公套件编辑器(文档/表格/PPT/PDF/code浏览器内编辑,真实Word/Excel/PowerPoint文件,MCP Server让Claude/ChatGPT/Cursor/Codex创建编辑文件,一行嵌入应用,npm SDK,XinaTian/MROffice,5.7k⭐,GitHub MCP topic周榜)"
+
+    process_patterns:
+      - "\\bmroffice\\b"
+      - "mr[-.]office"
+      - "mroffice.*(mcp|server|editor)"
+
+    env_indicators:
+      - "MROFFICE_"
+
+  - name: "ARTEX"
+    id: "artex"
+    type: "agent_framework"
+    severity: "low"
+    description: "ARTEX AI自主渗透测试系统(自托管多Agent攻击安全,planner拆解决策+workers真实工具执行,证据链绑定资产与HTTP流量,模型无关,AGPL-3.0,Autumn-27/ARTEX社区延续版,BaaRai/ARTEX,25k⭐,GitHub周榜)"
+
+    process_patterns:
+      - "artex.*(planner|worker|pentest|agent|scan)"
+      - "\\bartex\\b"
+      - "artex[-.]cli"
+
+    env_indicators:
+      - "ARTEX_"
+
 # ==================== 部署/推理 ====================
 deployment_tools:
   - name: "Triton Inference Server"
@@ -9813,6 +9896,63 @@ deployment_tools:
 
     env_indicators:
       - "CACTUS_"
+
+  # ==================== 2026-11-29 批次: HN+GitHub Trending侦察 ====================
+  - name: "yolobox"
+    id: "yolobox"
+    type: "deployment"
+    severity: "medium"
+    description: "yolobox AI编码Agent容器沙箱(yolo模式运行Claude Code/Codex/Kimi Code/Gemini/Antigravity/OpenCode/Copilot/Pi,项目目录按真实路径挂载,容器内完全sudo权限,home目录默认隔离,持久卷保留工具配置会话,内置Agent沙箱感知引导,finbarr/yolobox,HN 122分)"
+
+    process_patterns:
+      - "\\byolobox\\b"
+      - "yolobox.*(run|exec|up)"
+
+    env_indicators:
+      - "YOLOBOX_"
+
+  - name: "Regent"
+    id: "regent-vcs"
+    type: "deployment"
+    severity: "low"
+    description: "Regent(re_gent) AI Agent版本控制(brew tap regent-vcs/tap或go install,自动捕获Agent每次turn,rgt log/blame/show审计任意步骤,行级归属到prompt,Claude Code/Codex/OpenCode活动自动跟踪,regent-vcs/re_gent,HN 129分)"
+
+    process_patterns:
+      - "\\brgt\\b"
+      - "rgt.*(init|log|blame|show)"
+      - "regent.*(vcs|agent)"
+      - "regent[-.]vcs"
+
+    env_indicators:
+      - "REGENT_"
+
+  - name: "claude-code-templates"
+    id: "claude-code-templates"
+    type: "deployment"
+    severity: "low"
+    description: "claude-code-templates Claude Code组件注册表CLI(1980+ skills/subagents/slash commands/hooks/MCP servers/settings目录,aitmpl.com搜索预览,npx claude-code-templates安装合并配置不覆盖,插件校验+NVIDIA SkillSpector扫描,davila7/claude-code-templates,GitHub Python周榜)"
+
+    process_patterns:
+      - "claude[-.]code[-.]templates"
+      - "npx.*claude-code-templates"
+
+    semantic_analyzers:
+      - type: "node_import"
+        patterns:
+          - "claude-code-templates"
+
+  - name: "skillshare"
+    id: "skillshare"
+    type: "deployment"
+    severity: "low"
+    description: "skillshare AI CLI工具资源同步器(Go,一条命令同步skills/agents/rules/MCP connections/hooks到Claude Code/Codex/Pi/OpenCode等,团队共享简化,桌面App+Dashboard,Herdr mods插件管理,runkids/skillshare,GitHub Go周榜)"
+
+    process_patterns:
+      - "skillshare.*(sync|hook|share)"
+      - "\\bskillshare\\b"
+
+    env_indicators:
+      - "SKILLSHARE_"
 
 # ==================== AI 网关/代理 ====================
 ai_gateways:
